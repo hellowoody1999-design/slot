@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Админ — Розыгрыш</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Админ — Розыгрыш</h1>
+    <p class="muted">Управляйте регистрацией и запускайте выбор случайного победителя.</p>
+
+    <div class="card">
+      <label for="key">Admin Key</label>
+      <input id="key" type="password" placeholder="secret123 (по умолчанию)" />
+      <div class="row">
+        <button id="connect" class="btn">Подключиться</button>
+        <button id="toggle" class="btn">Открыть/Закрыть регистрацию</button>
+        <button id="reset" class="btn danger">Сброс</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Участники (<span id="count">0</span>)</h2>
+      <div id="list" class="list"></div>
+    </div>
+
+    <div class="row">
+      <button id="draw" class="btn primary">Выбрать победителя</button>
+      <input id="removeName" type="text" placeholder="Имя для удаления" />
+      <button id="remove" class="btn">Удалить</button>
+    </div>
+
+    <div id="winnerBox" class="winner" style="display:none"></div>
+    <div id="notice" class="status"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    let socket = null;
+    let authKey = '';
+    let currentState = { isOpen: true, participants: [], count: 0 };
+
+    const connectBtn = document.getElementById('connect');
+    const toggleBtn = document.getElementById('toggle');
+    const resetBtn = document.getElementById('reset');
+    const drawBtn = document.getElementById('draw');
+    const removeBtn = document.getElementById('remove');
+    const keyEl = document.getElementById('key');
+    const listEl = document.getElementById('list');
+    const countEl = document.getElementById('count');
+    const winnerBox = document.getElementById('winnerBox');
+    const noticeEl = document.getElementById('notice');
+    const removeNameEl = document.getElementById('removeName');
+
+    function setNotice(text, type) {
+      noticeEl.textContent = text;
+      noticeEl.className = 'status ' + (type || '');
+    }
+
+    function ensureSocket() {
+      if (socket) socket.disconnect();
+      socket = io({
+        auth: { key: authKey },
+        transports: ['websocket']
+      });
+      socket.on('state', (state) => {
+        currentState = state;
+        renderState();
+      });
+      socket.on('winner', ({ winner }) => {
+        winnerBox.style.display = '';
+        winnerBox.textContent = 'Победитель: ' + winner;
+      });
+      socket.on('admin:notify', (n) => setNotice(n.message, n.type));
+    }
+
+    function renderState() {
+      countEl.textContent = currentState.count;
+      listEl.innerHTML = '';
+      currentState.participants.forEach((n) => {
+        const el = document.createElement('span');
+        el.className = 'tag';
+        el.textContent = n;
+        listEl.appendChild(el);
+      });
+      setNotice(currentState.isOpen ? 'Регистрация открыта' : 'Регистрация закрыта', currentState.isOpen ? 'ok' : 'warn');
+    }
+
+    connectBtn.addEventListener('click', () => {
+      authKey = keyEl.value || 'secret123';
+      ensureSocket();
+      setNotice('Подключено', 'ok');
+    });
+
+    toggleBtn.addEventListener('click', () => {
+      if (!socket) return;
+      socket.emit('admin:toggle', !currentState.isOpen);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      if (!socket) return;
+      socket.emit('admin:reset');
+      winnerBox.style.display = 'none';
+    });
+
+    drawBtn.addEventListener('click', () => {
+      if (!socket) return;
+      socket.emit('admin:draw');
+    });
+
+    removeBtn.addEventListener('click', () => {
+      if (!socket) return;
+      const name = (removeNameEl.value || '').trim();
+      if (!name) return;
+      socket.emit('admin:remove', name);
+      removeNameEl.value = '';
+    });
+  </script>
+</body>
+</html>

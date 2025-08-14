@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Участие в розыгрыше</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <a href="games.html" class="back-btn">← Назад к играм</a>
+    <h1>Розыгрыш подарка</h1>
+    <p class="muted">Введите своё имя и присоединяйтесь. Организатор объявит победителя.</p>
+
+    <div class="card">
+      <label for="name">Ваше имя</label>
+      <input id="name" type="text" maxlength="40" placeholder="Например: Анна" />
+      <div class="row">
+        <button id="join" class="btn primary">Участвовать</button>
+        <button id="leave" class="btn">Выйти</button>
+      </div>
+      <div id="status" class="status"></div>
+    </div>
+
+    <div class="card">
+      <h2>Участники (<span id="count">0</span>)</h2>
+      <div id="list" class="list"></div>
+    </div>
+
+    <div id="winnerBox" class="winner" style="display:none"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io({
+      transports: ['websocket']
+    });
+
+    const nameEl = document.getElementById('name');
+    const joinBtn = document.getElementById('join');
+    const leaveBtn = document.getElementById('leave');
+    const statusEl = document.getElementById('status');
+    const listEl = document.getElementById('list');
+    const countEl = document.getElementById('count');
+    const winnerBox = document.getElementById('winnerBox');
+
+    let currentState = { isOpen: true, participants: [], count: 0 };
+
+    function renderState() {
+      countEl.textContent = currentState.count;
+      listEl.innerHTML = '';
+      currentState.participants.forEach((n) => {
+        const el = document.createElement('span');
+        el.className = 'tag';
+        el.textContent = n;
+        listEl.appendChild(el);
+      });
+      if (!currentState.isOpen) {
+        setStatus('Регистрация закрыта', 'warn');
+      } else {
+        setStatus('Регистрация открыта', 'ok');
+      }
+    }
+
+    function setStatus(text, type) {
+      statusEl.textContent = text;
+      statusEl.className = 'status ' + (type || '');
+    }
+
+    joinBtn.addEventListener('click', () => {
+      const name = nameEl.value.trim();
+      socket.emit('join', name, (res) => {
+        if (!res || !res.ok) {
+          setStatus(res && res.error ? res.error : 'Ошибка', 'error');
+        } else {
+          setStatus('Вы участвуете!', 'ok');
+        }
+      });
+    });
+
+    leaveBtn.addEventListener('click', () => {
+      socket.emit('leave');
+      setStatus('Вы вышли из розыгрыша', '');
+    });
+
+    socket.on('state', (state) => {
+      currentState = state;
+      renderState();
+    });
+
+    socket.on('winner', ({ winner }) => {
+      winnerBox.style.display = '';
+      winnerBox.textContent = 'Победитель: ' + winner;
+    });
+  </script>
+</body>
+</html>

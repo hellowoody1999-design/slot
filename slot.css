@@ -1,0 +1,359 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', monospace;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    min-height: 100vh;
+    color: white;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.back-btn {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(-5px);
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 900;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    margin-bottom: 20px;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+    to { text-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.3); }
+}
+
+.balance-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.balance {
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.slot-machine {
+    background: linear-gradient(145deg, #2c3e50, #34495e);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 3px solid #f39c12;
+}
+
+.slot-window {
+    background: #000;
+    border-radius: 15px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #e74c3c;
+}
+
+.reels-container {
+    display: flex;
+    gap: 10px;
+    height: 200px;
+    align-items: center;
+}
+
+.reel {
+    flex: 1;
+    height: 160px;
+    background: linear-gradient(90deg, #2c3e50, #34495e);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    border: 2px solid #f39c12;
+}
+
+.symbol {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background: linear-gradient(145deg, #ecf0f1, #bdc3c7);
+    border-bottom: 1px solid #95a5a6;
+    transition: all 0.3s ease;
+}
+
+.symbol.winning {
+    background: linear-gradient(145deg, #f1c40f, #f39c12);
+    animation: winPulse 0.5s ease-in-out;
+}
+
+@keyframes winPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.payline {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 160px;
+    border: 3px solid #e74c3c;
+    border-radius: 10px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.bet-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bet-controls label {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.bet-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.bet-btn {
+    background: linear-gradient(145deg, #3498db, #2980b9);
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.bet-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.bet-btn.active {
+    background: linear-gradient(145deg, #e74c3c, #c0392b);
+    transform: scale(1.05);
+}
+
+.current-bet {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #f39c12;
+    text-align: center;
+}
+
+.spin-btn {
+    background: linear-gradient(145deg, #e74c3c, #c0392b);
+    border: none;
+    color: white;
+    padding: 20px 40px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    font-weight: 900;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.spin-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+.spin-btn:active {
+    transform: translateY(-1px);
+}
+
+.spin-btn:disabled {
+    background: linear-gradient(145deg, #7f8c8d, #95a5a6);
+    cursor: not-allowed;
+    transform: none;
+}
+
+.spin-text {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.spin-arrow {
+    font-size: 1.2rem;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-5px); }
+    60% { transform: translateY(-3px); }
+}
+
+.paytable {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 2px solid #f39c12;
+}
+
+.paytable h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #f39c12;
+    font-size: 1.3rem;
+}
+
+.paytable-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.paytable-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.symbols {
+    font-size: 1.5rem;
+}
+
+.payout {
+    color: #f39c12;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.win-display {
+    text-align: center;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.win-amount {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #f39c12;
+    text-shadow: 0 0 20px rgba(243, 156, 18, 0.5);
+    animation: winGlow 0.5s ease-in-out;
+}
+
+@keyframes winGlow {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.win-message {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2ecc71;
+    text-shadow: 0 0 10px rgba(46, 204, 113, 0.5);
+}
+
+.spinning {
+    animation: spin 0.1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: translateY(0); }
+    to { transform: translateY(-160px); }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .controls {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .bet-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .reels-container {
+        height: 150px;
+    }
+    
+    .reel {
+        height: 120px;
+    }
+    
+    .symbol {
+        height: 120px;
+        font-size: 3rem;
+    }
+    
+    .payline {
+        height: 120px;
+    }
+}

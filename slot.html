@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Казино Слот</title>
+    <link rel="stylesheet" href="slot.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <a href="games.html" class="back-btn">← Назад к играм</a>
+            <h1 class="title">🎰 КАЗИНО СЛОТ 🎰</h1>
+            <div class="balance-container">
+                <span class="balance-label">Баланс:</span>
+                <span class="balance" id="balance">1000</span>
+                <span class="currency">₽</span>
+            </div>
+        </header>
+
+        <div class="slot-machine">
+            <div class="slot-window">
+                <div class="reels-container">
+                    <div class="reel" id="reel1">
+                        <div class="symbol">🍒</div>
+                        <div class="symbol">🍊</div>
+                        <div class="symbol">🍇</div>
+                        <div class="symbol">💎</div>
+                        <div class="symbol">7️⃣</div>
+                        <div class="symbol">🍒</div>
+                        <div class="symbol">🍊</div>
+                        <div class="symbol">🍇</div>
+                        <div class="symbol">💎</div>
+                        <div class="symbol">7️⃣</div>
+                    </div>
+                    <div class="reel" id="reel2">
+                        <div class="symbol">🍊</div>
+                        <div class="symbol">🍇</div>
+                        <div class="symbol">💎</div>
+                        <div class="symbol">7️⃣</div>
+                        <div class="symbol">🍒</div>
+                        <div class="symbol">🍊</div>
+                        <div class="symbol">🍇</div>
+                        <div class="symbol">💎</div>
+                        <div class="symbol">7️⃣</div>
+                        <div class="symbol">🍒</div>
+                    </div>
+                    <div class="reel" id="reel3">
+                        <div class="symbol">🍇</div>
+                        <div class="symbol">💎</div>
+                        <div class="symbol">7️⃣</div>
+                        <div class="symbol">🍒</div>
+                        <div class="symbol">🍊</div>
+                        <div class="symbol">🍇</div>
+                        <div class="symbol">💎</div>
+                        <div class="symbol">7️⃣</div>
+                        <div class="symbol">🍒</div>
+                        <div class="symbol">🍊</div>
+                    </div>
+                </div>
+                <div class="payline"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="bet-controls">
+                <label for="bet-amount">Ставка:</label>
+                <div class="bet-buttons">
+                    <button class="bet-btn" data-bet="10">10</button>
+                    <button class="bet-btn" data-bet="25">25</button>
+                    <button class="bet-btn" data-bet="50">50</button>
+                    <button class="bet-btn" data-bet="100">100</button>
+                    <button class="bet-btn" data-bet="250">250</button>
+                </div>
+                <span class="current-bet" id="current-bet">10</span>
+            </div>
+            
+            <button class="spin-btn" id="spin-btn">
+                <span class="spin-text">КРУТИТЬ</span>
+                <div class="spin-arrow">↓</div>
+            </button>
+        </div>
+
+        <div class="paytable">
+            <h3>Выигрышные комбинации:</h3>
+            <div class="paytable-grid">
+                <div class="paytable-item">
+                    <span class="symbols">7️⃣7️⃣7️⃣</span>
+                    <span class="payout">x100</span>
+                </div>
+                <div class="paytable-item">
+                    <span class="symbols">💎💎💎</span>
+                    <span class="payout">x50</span>
+                </div>
+                <div class="paytable-item">
+                    <span class="symbols">🍇🍇🍇</span>
+                    <span class="payout">x25</span>
+                </div>
+                <div class="paytable-item">
+                    <span class="symbols">🍊🍊🍊</span>
+                    <span class="payout">x15</span>
+                </div>
+                <div class="paytable-item">
+                    <span class="symbols">🍒🍒🍒</span>
+                    <span class="payout">x10</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="win-display" id="win-display">
+            <div class="win-amount" id="win-amount">0</div>
+            <div class="win-message" id="win-message"></div>
+        </div>
+    </div>
+
+    <script src="slot.js"></script>
+</body>
+</html>
