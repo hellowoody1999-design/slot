@@ -1,8 +1,7 @@
 {
-  "name": "giveaway-roulette",
+  "name": "casino-slot-game",
   "version": "1.0.0",
-  "private": true,
-  "description": "Simple real-time giveaway app with participant join and random winner selection",
+  "description": "Казино слот-машина с современным интерфейсом",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -15,7 +14,11 @@
   },
   "devDependencies": {
     "nodemon": "^3.1.0"
-  }
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "keywords": ["casino", "slot", "game", "nodejs", "express"],
+  "author": "Your Name",
+  "license": "MIT"
 }
-
-

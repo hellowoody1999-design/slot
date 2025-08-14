@@ -1,177 +1,132 @@
-# 🎁 Розыгрыш подарков
+# 🎰 Казино Слот-машина
 
-Простое веб-приложение для проведения розыгрышей в реальном времени.
+Современная казино слот-машина с красивым интерфейсом и анимациями, созданная на Node.js и Express.
 
-## 🚀 Быстрый старт
+## 🚀 Возможности
 
-### Локально
+- **Слот-машина** с 3 барабанами и 5 символами
+- **Система ставок** от 10 до 250 рублей
+- **Выигрышные комбинации** с разными множителями
+- **Красивые анимации** и эффекты
+- **Розыгрыш призов** в реальном времени
+- **Адаптивный дизайн** для всех устройств
+
+## 🎮 Игры
+
+1. **🎰 Казино Слот** - классическая слот-машина
+2. **🎲 Розыгрыш** - участие в розыгрыше призов
+3. **⚙️ Админ панель** - управление розыгрышем
+
+## 🛠️ Установка
+
+### Локальная разработка
+
+1. Клонируйте репозиторий:
 ```bash
-# Установка зависимостей
-npm install
+git clone <your-repo-url>
+cd casino-slot-game
+```
 
-# Запуск
+2. Установите зависимости:
+```bash
+npm install
+```
+
+3. Создайте файл `.env`:
+```env
+PORT=3000
+ADMIN_KEY=secret123
+NODE_ENV=development
+```
+
+4. Запустите сервер:
+```bash
 npm start
 ```
 
-Откройте http://localhost:3000
+5. Откройте браузер:
+- Главная страница: http://localhost:3000
+- Слот-машина: http://localhost:3000/slot.html
+- Розыгрыш: http://localhost:3000/index.html
+- Админ панель: http://localhost:3000/admin.html?key=secret123
 
-## 🌐 Деплой на домен
+## 🚀 Деплой на Render
 
-### Вариант 1: VPS/Хостинг (рекомендуется)
+1. Создайте новый Web Service на Render
+2. Подключите ваш GitHub репозиторий
+3. Настройки деплоя:
+   - **Build Command**: `npm install`
+   - **Start Command**: `npm start`
+   - **Environment Variables**:
+     - `NODE_ENV`: `production`
+     - `PORT`: `10000`
+     - `ADMIN_KEY`: `your-secret-key`
 
-1. **Загрузите файлы на сервер:**
-   ```bash
-   # Через SSH
-   scp -r giveaway/ user@your-server:/home/user/
-   
-   # Или через FTP/SFTP
-   ```
+## 🎯 Выигрышные комбинации
 
-2. **На сервере:**
-   ```bash
-   cd /home/user/giveaway
-   npm install
-   
-   # Создайте .env файл
-   echo "ADMIN_KEY=your_secure_key_here" > .env
-   echo "PORT=3000" >> .env
-   
-   # Запустите через PM2 (для автозапуска)
-   npm install -g pm2
-   pm2 start server.js --name "giveaway"
-   pm2 startup
-   pm2 save
-   ```
+| Комбинация | Множитель | Выигрыш (ставка 10₽) |
+|------------|-----------|---------------------|
+| 7️⃣7️⃣7️⃣ | x100 | 1000₽ |
+| 💎💎💎 | x50 | 500₽ |
+| 🍇🍇🍇 | x25 | 250₽ |
+| 🍊🍊🍊 | x15 | 150₽ |
+| 🍒🍒🍒 | x10 | 100₽ |
 
-3. **Настройте Nginx (прокси):**
-   ```nginx
-   server {
-       listen 80;
-       server_name your-domain.com;
-       
-       location / {
-           proxy_pass http://localhost:3000;
-           proxy_http_version 1.1;
-           proxy_set_header Upgrade $http_upgrade;
-           proxy_set_header Connection 'upgrade';
-           proxy_set_header Host $host;
-           proxy_set_header X-Real-IP $remote_addr;
-           proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-           proxy_set_header X-Forwarded-Proto $scheme;
-           proxy_cache_bypass $http_upgrade;
-       }
-   }
-   ```
+## 🛠️ Технологии
 
-4. **SSL сертификат (Let's Encrypt):**
-   ```bash
-   sudo apt install certbot python3-certbot-nginx
-   sudo certbot --nginx -d your-domain.com
-   ```
+- **Backend**: Node.js, Express, Socket.IO
+- **Frontend**: HTML5, CSS3, JavaScript (ES6+)
+- **Стили**: CSS Grid, Flexbox, CSS Animations
+- **Шрифты**: Google Fonts (Orbitron)
 
-### Вариант 2: Heroku
+## 📱 Адаптивность
 
-1. **Установите Heroku CLI**
-2. **Создайте приложение:**
-   ```bash
-   heroku create your-giveaway-app
-   heroku config:set ADMIN_KEY=your_secure_key_here
-   git add .
-   git commit -m "Initial commit"
-   git push heroku main
-   ```
+Игра полностью адаптирована для:
+- 📱 Мобильных устройств
+- 💻 Планшетов
+- 🖥️ Десктопов
 
-### Вариант 3: Railway
+## 🔧 Структура проекта
 
-1. **Подключите GitHub репозиторий**
-2. **Добавьте переменные окружения:**
-   - `ADMIN_KEY=your_secure_key_here`
-   - `PORT=3000` (автоматически)
-
-### Вариант 4: Render
-
-1. **Создайте новый Web Service**
-2. **Подключите GitHub репозиторий**
-3. **Настройте:**
-   - Build Command: `npm install`
-   - Start Command: `npm start`
-   - Environment Variables: `ADMIN_KEY=your_secure_key_here`
-
-### Вариант 5: Vercel
-
-1. **Установите Vercel CLI:**
-   ```bash
-   npm i -g vercel
-   ```
-
-2. **Создайте vercel.json:**
-   ```json
-   {
-     "version": 2,
-     "builds": [
-       {
-         "src": "server.js",
-         "use": "@vercel/node"
-       }
-     ],
-     "routes": [
-       {
-         "src": "/(.*)",
-         "dest": "server.js"
-       }
-     ]
-   }
-   ```
-
-3. **Деплой:**
-   ```bash
-   vercel
-   vercel --prod
-   ```
-
-## 🔧 Настройка
-
-### Переменные окружения
-
-Создайте файл `.env`:
-
-```env
-# Порт (по умолчанию 3000)
-PORT=3000
-
-# Ключ администратора (обязательно измените!)
-ADMIN_KEY=your_secure_key_here
+```
+casino-slot-game/
+├── public/
+│   ├── slot.html      # Слот-машина
+│   ├── slot.css       # Стили слот-машины
+│   ├── slot.js        # Логика слот-машины
+│   ├── games.html     # Главная страница
+│   ├── index.html     # Розыгрыш
+│   ├── admin.html     # Админ панель
+│   └── styles.css     # Общие стили
+├── server.js          # Сервер
+├── package.json       # Зависимости
+├── render.yaml        # Конфигурация Render
+└── README.md          # Документация
 ```
 
-### Безопасность
+## 🎨 Особенности дизайна
 
-1. **Обязательно измените ADMIN_KEY** на случайную строку
-2. **Используйте HTTPS** в продакшене
-3. **Настройте файрвол** на сервере
-4. **Регулярно обновляйте** зависимости
+- **Градиентные фоны** и современные цвета
+- **Анимации частиц** для атмосферы
+- **Эффекты свечения** и пульсации
+- **Плавные переходы** между состояниями
+- **Интуитивный интерфейс**
 
-## 📱 Использование
+## 🔐 Безопасность
 
-### Для участников
-- Откройте главную страницу
-- Введите имя
-- Нажмите "Участвовать"
+- Валидация входных данных
+- Защита от XSS атак
+- Безопасная генерация случайных чисел
+- Админ-ключ для управления
 
-### Для организатора
-- Откройте `/admin.html`
-- Введите ключ администратора
-- Управляйте розыгрышем:
-  - Открыть/закрыть регистрацию
-  - Выбрать случайного победителя
-  - Удалить участников
-  - Сбросить розыгрыш
+## 📄 Лицензия
 
-## 🛠 Технологии
+MIT License - используйте свободно для своих проектов!
 
-- **Backend:** Node.js + Express + Socket.IO
-- **Frontend:** Vanilla JavaScript + CSS3
-- **Real-time:** WebSocket соединения
+## 🤝 Вклад в проект
 
-## 📝 Лицензия
+Приветствуются любые улучшения и новые идеи! Создавайте issues и pull requests.
 
-MIT License
+---
+
+**Удачи в игре! 🍀**
